@@ -36,12 +36,18 @@
         Full publication record also available on <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv</a>.
       </p>
 
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterPubs('all', this)">All (3)</button>
-        <button class="filter-btn" onclick="filterPubs('ai4math', this)">AI4Math &amp; Verification</button>
-        <button class="filter-btn" onclick="filterPubs('multi-agent', this)">Multi-Agent Systems</button>
-        <button class="filter-btn" onclick="filterPubs('post-training', this)">Post-Training</button>
+      <div class="pub-search-wrap">
+        <svg class="pub-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input
+          id="pub-search-input"
+          class="pub-search-input"
+          type="search"
+          placeholder="Search by title, author, venue, or keyword..."
+          aria-label="Search publications"
+          oninput="searchPubs(this.value)"
+        />
       </div>
+      <p id="pub-empty-msg" class="pub-empty-msg">No matching publications found.</p>
 
       <ol class="pub-list">
         <!-- 1. Turing Agent -->

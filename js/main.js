@@ -51,19 +51,20 @@ function copyBib(boxId, btnEl) {
   }
 }
 
-function filterPubs(topic, btnEl) {
-  var buttons = document.querySelectorAll('.filter-btn');
-  buttons.forEach(function (b) { b.classList.remove('active'); });
-  if (btnEl) btnEl.classList.add('active');
-
-  var items = document.querySelectorAll('.pub-item[data-topic]');
+function searchPubs(query) {
+  var q = (query || '').toLowerCase().trim();
+  var items = document.querySelectorAll('.pub-list .pub-item');
+  var visibleCount = 0;
   items.forEach(function (item) {
-    if (topic === 'all' || item.getAttribute('data-topic').indexOf(topic) !== -1) {
-      item.style.display = '';
-    } else {
-      item.style.display = 'none';
-    }
+    var text = item.textContent.toLowerCase();
+    var match = !q || text.indexOf(q) !== -1;
+    item.style.display = match ? '' : 'none';
+    if (match) visibleCount++;
   });
+  var emptyMsg = document.getElementById('pub-empty-msg');
+  if (emptyMsg) {
+    emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
 }
 
 function openLightbox(src, alt) {
