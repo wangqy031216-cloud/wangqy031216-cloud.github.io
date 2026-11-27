@@ -3,66 +3,77 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Publications - Qianyi Wang</title>
+  <title>Publications · Qianyi Wang</title>
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link href="css/site.css" rel="stylesheet" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress"></div>
 
-  <nav class="navbar sticky-top navbar-expand-lg bg-theme" data-bs-theme="dark">
-    <a class="navbar-brand" href="index.html">
-      <img src="images/avatar.png" width="30" height="30" alt="Qianyi Wang" />
-      Qianyi Wang
-    </a>
-    <button class="navbar-toggler" type="button" onclick="toggleMobileNav()" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarMain">
-      <div class="navbar-nav me-auto">
-        <a class="nav-item nav-link" href="index.html">Home</a>
-        <a class="nav-item nav-link" href="about.html">About</a>
-        <a class="nav-item nav-link" href="projects.html">Projects</a>
-        <a class="nav-item nav-link" href="allnews.html">News</a>
-        <a class="nav-item nav-link active" href="publications.html">Publications</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">Qianyi Wang<span class="brand-dot">.</span></a>
+      <div class="header-right">
+        <nav class="site-nav" id="site-nav">
+          <a href="index.html">Home</a>
+          <a class="active" href="publications.html">Publications</a>
+          <a href="projects.html">Projects</a>
+          <a href="allnews.html">News</a>
+          <a href="about.html">Bio &amp; CV</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <div class="container-fluid page-container">
-    <div class="row">
-      <div class="col-12">
-        <h2 class="page-section-title">Publications</h2>
-        <p style="color: #555; margin-bottom: 18px;">
-          For the latest list, please also visit my <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> or <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv</a> profile.
-        </p>
+  <main class="page-shell">
+    <div class="subpage-wrap">
+      <h1 class="page-title">Publications</h1>
+      <p class="page-subtitle">
+        Full publication record also available on <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv</a>.
+      </p>
 
-        <ol class="bibliography">
-          <!-- 1. Turing Agent -->
-          <li>
-            <div class="pub-card">
-              <div class="pub-img-wrap">
-                <img src="images/papers/turing-agent.png" alt="Turing Agent: Agentic Formal Verification for Mathematical Research" />
-              </div>
-              <div class="pub-body">
-                <div class="pub-title">
-                  <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">Turing Agent: Agentic Formal Verification for Mathematical Research</a>
-                  <span class="pub-badge badge-preprint">Preprint</span>
-                </div>
-                <div class="pub-authors">
-                  Yang Chen, <span class="me">Qianyi Wang</span>, Ronghui Yang, Zhanhao Li, Yu Cong, Chen Zhang, Hangfan Zhang, Shao Zhang, Shuai Li, Toru Takisaka, Chao Xu, Yi Zhou, Zhihao Tang, Xiao Wang, Bo Zhang, Shuyue Hu
-                </div>
-                <div class="pub-venue">arXiv preprint arXiv:2611.21299, 2026</div>
-                <div>
-                  <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" class="pub-btn btn-arxiv">arXiv</a>
-                  <a href="https://www.alphaxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" class="pub-btn btn-alphaxiv">alphaXiv</a>
-                  <button class="pub-btn btn-bib" onclick="toggleBox('p-bib-turing')">BIB</button>
-                  <button class="pub-btn btn-abs" onclick="toggleBox('p-abs-turing')">Abstract</button>
-                </div>
-                <div id="p-bib-turing" class="collapse-box bib-box">@misc{chen2026turingagentagenticformal,
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPubs('all', this)">All (3)</button>
+        <button class="filter-btn" onclick="filterPubs('ai4math', this)">AI4Math &amp; Verification</button>
+        <button class="filter-btn" onclick="filterPubs('multi-agent', this)">Multi-Agent Systems</button>
+        <button class="filter-btn" onclick="filterPubs('post-training', this)">Post-Training</button>
+      </div>
+
+      <ol class="pub-list">
+        <!-- 1. Turing Agent -->
+        <li class="pub-item" data-topic="ai4math multi-agent">
+          <div class="pub-thumb" onclick="openLightbox('images/papers/turing-agent.png', 'Turing Agent Architecture')">
+            <img src="images/papers/turing-agent.png" alt="Turing Agent workflow" />
+          </div>
+          <div class="pub-main">
+            <div class="pub-meta-top">
+              <span class="venue-pill is-preprint">Preprint</span>
+              <span class="topic-chip">AI4Math · Formal Verification</span>
+            </div>
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">Turing Agent: Agentic Formal Verification for Mathematical Research</a>
+            </h3>
+            <div class="pub-authors">
+              Yang Chen, <span class="me">Qianyi Wang</span>, Ronghui Yang, Zhanhao Li, Yu Cong, Chen Zhang, Hangfan Zhang, Shao Zhang, Shuai Li, Toru Takisaka, Chao Xu, Yi Zhou, Zhihao Tang, Xiao Wang, Bo Zhang, Shuyue Hu
+            </div>
+            <div class="pub-venue-line">arXiv:2611.21299, November 2026</div>
+            <div class="pub-highlight">
+              Achieves 57–62% faithful formalization on Formal TCS Bench and completes Lean 4 formal verification of three previously unresolved TCS problems from OpenAI's October 2026 collection.
+            </div>
+            <div class="pub-actions">
+              <button class="action-pill" onclick="toggleDrawer('p-abs-turing', this)">Abs</button>
+              <button class="action-pill" onclick="toggleDrawer('p-bib-turing', this)">Bib</button>
+              <a class="action-pill" href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">arXiv</a>
+              <a class="action-pill" href="https://www.alphaxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">alphaXiv</a>
+              <a class="action-pill" href="https://github.com/wangqy031216-cloud/turing-agent" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+            <div id="p-abs-turing" class="drawer-box">Large language models (LLMs) are rapidly advancing mathematical discovery, moving beyond benchmark-level problem solving to tackle frontier research problems. We introduce Turing Agent, an agent harness designed to orchestrate end-to-end formal verification of research-level mathematics. Its two-scale architecture integrates theorem formalization and proof formalization agents, empowered by structured proof decomposition, parallel verification, accumulated proof experience, and selective semantic review. Against direct generation and general-purpose coding harnesses, Turing Agent achieves 57–62% faithful formalization success on Formal TCS Bench and 83% overall pass@1 on a TCS-focused subset of RLMEval, and completes the formal verification of three previously unresolved TCS tasks from OpenAI's October 2026 collection.</div>
+            <div id="p-bib-turing" class="drawer-box bib-drawer"><button class="copy-bib-btn" onclick="copyBib('p-bib-turing', this)">Copy</button>@misc{chen2026turingagentagenticformal,
   title={Turing Agent: Agentic Formal Verification for Mathematical Research},
   author={Yang Chen and Qianyi Wang and Ronghui Yang and Zhanhao Li and Yu Cong and Chen Zhang and Hangfan Zhang and Shao Zhang and Shuai Li and Toru Takisaka and Chao Xu and Yi Zhou and Zhihao Tang and Xiao Wang and Bo Zhang and Shuyue Hu},
   year={2026},
@@ -71,35 +82,39 @@
   primaryClass={cs.AI},
   url={https://arxiv.org/abs/2611.21299}
 }</div>
-                <div id="p-abs-turing" class="collapse-box">Large language models (LLMs) are rapidly advancing mathematical discovery, moving beyond benchmark-level problem solving to tackle frontier research problems. We introduce Turing Agent, an agent harness designed to orchestrate end-to-end formal verification of research-level mathematics. Its two-scale architecture integrates theorem formalization and proof formalization agents, empowered by structured proof decomposition, parallel verification, accumulated proof experience, and selective semantic review. Against direct generation and general-purpose coding harnesses, Turing Agent achieves 57–62% faithful formalization success on Formal TCS Bench and 83% overall pass@1 on a TCS-focused subset of RLMEval, and completes the formal verification of three previously unresolved TCS tasks from OpenAI's October 2026 collection.</div>
-              </div>
-            </div>
-          </li>
+          </div>
+        </li>
 
-          <!-- 2. AgentPanel -->
-          <li>
-            <div class="pub-card">
-              <div class="pub-img-wrap">
-                <img src="images/papers/agentpanel.png" alt="AgentPanel: Toward a New Paradigm for Human–AI Collaboration in Exploring Scientific Questions" />
-              </div>
-              <div class="pub-body">
-                <div class="pub-title">
-                  <a href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer">AgentPanel: Toward a New Paradigm for Human–AI Collaboration in Exploring Scientific Questions</a>
-                  <span class="pub-badge badge-conference">Conference</span>
-                </div>
-                <div class="pub-authors">
-                  Zhiyao Cui, <span class="me">Qianyi Wang</span>, Haoyang Yan, Yiqun Zhang, Siyue Ren, Hangfan Zhang, Zelin Tan, Hao Li, Chunjiang Mu, Dexian Cai, Shao Zhang, Chen Zhang, Meng Li, Jianan Chai, Yuting Fan, Zichao Ye, Xiaolei Yang, Xinyao Lu, Yuyang Yu, Wenjie Lou, Xiaosong Wang, Fenghua Ling, Shiyang Feng, Mao Su, Qiaosheng Zhang, Bo Zhang, Lei Bai, Yang Chen, Shuyue Hu
-                </div>
-                <div class="pub-venue">The 8th International Conference on Distributed Artificial Intelligence (DAI 2026 Industry Track), 2026</div>
-                <div>
-                  <a href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer" class="pub-btn btn-arxiv">arXiv</a>
-                  <a href="https://www.alphaxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer" class="pub-btn btn-alphaxiv">alphaXiv</a>
-                  <button class="pub-btn btn-bib" onclick="toggleBox('p-bib-agentpanel')">BIB</button>
-                  <button class="pub-btn btn-abs" onclick="toggleBox('p-abs-agentpanel')">Abstract</button>
-                  <a href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer" class="pub-btn btn-link">Website</a>
-                  <a href="https://github.com/InternScience/AgentPanel" target="_blank" rel="noopener noreferrer" class="pub-btn btn-github">GitHub</a>
-                </div>
-                <div id="p-bib-agentpanel" class="collapse-box bib-box">@misc{cui2026agentpanelnewparadigmhumanai,
+        <!-- 2. AgentPanel -->
+        <li class="pub-item" data-topic="multi-agent">
+          <div class="pub-thumb" onclick="openLightbox('images/papers/agentpanel.png', 'AgentPanel Platform')">
+            <img src="images/papers/agentpanel.png" alt="AgentPanel platform" />
+          </div>
+          <div class="pub-main">
+            <div class="pub-meta-top">
+              <span class="venue-pill">DAI 2026</span>
+              <span class="topic-chip">Multi-Agent Collaboration</span>
+            </div>
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer">AgentPanel: Toward a New Paradigm for Human–AI Collaboration in Exploring Scientific Questions</a>
+            </h3>
+            <div class="pub-authors">
+              Zhiyao Cui, <span class="me">Qianyi Wang</span>, Haoyang Yan, Yiqun Zhang, Siyue Ren, Hangfan Zhang, Zelin Tan, Hao Li, Chunjiang Mu, Dexian Cai, Shao Zhang, Chen Zhang, Meng Li, Jianan Chai, Yuting Fan, Zichao Ye, Xiaolei Yang, Xinyao Lu, Yuyang Yu, Wenjie Lou, Xiaosong Wang, Fenghua Ling, Shiyang Feng, Mao Su, Qiaosheng Zhang, Bo Zhang, Lei Bai, Yang Chen, Shuyue Hu
+            </div>
+            <div class="pub-venue-line">The 8th International Conference on Distributed Artificial Intelligence (DAI 2026 Industry Track)</div>
+            <div class="pub-highlight">
+              Decentralized multi-agent scientific forum outperforming centralized debate baselines and favored by 65% of researchers for exploration breadth.
+            </div>
+            <div class="pub-actions">
+              <button class="action-pill" onclick="toggleDrawer('p-abs-ap', this)">Abs</button>
+              <button class="action-pill" onclick="toggleDrawer('p-bib-ap', this)">Bib</button>
+              <a class="action-pill" href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer">arXiv</a>
+              <a class="action-pill" href="https://www.alphaxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer">alphaXiv</a>
+              <a class="action-pill" href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer">Website</a>
+              <a class="action-pill" href="https://github.com/InternScience/AgentPanel" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+            <div id="p-abs-ap" class="drawer-box">Identifying promising scientific ideas remains an important challenge in research practice. We present AgentPanel, a multi-agent forum for human–AI collaboration in scientific exploration. Heterogeneous agents asynchronously discuss scientific questions in a forum-style environment, while researchers can submit questions, browse and organize candidate ideas, engage agents in follow-up interactions, and optionally generate post-hoc summary reports. Offline experiments show that AgentPanel outperforms centralized multi-agent debate baselines, and in human evaluations 65% of participants favored AgentPanel for breadth of research directions and suitability for early-stage exploration.</div>
+            <div id="p-bib-ap" class="drawer-box bib-drawer"><button class="copy-bib-btn" onclick="copyBib('p-bib-ap', this)">Copy</button>@misc{cui2026agentpanelnewparadigmhumanai,
   title={AgentPanel: Toward a New Paradigm for Human--AI Collaboration in Exploring Scientific Questions},
   author={Zhiyao Cui and Qianyi Wang and Haoyang Yan and Yiqun Zhang and Siyue Ren and Hangfan Zhang and Zelin Tan and Hao Li and Chunjiang Mu and Dexian Cai and Shao Zhang and Chen Zhang and Meng Li and Jianan Chai and Yuting Fan and Zichao Ye and Xiaolei Yang and Xinyao Lu and Yuyang Yu and Wenjie Lou and Xiaosong Wang and Fenghua Ling and Shiyang Feng and Mao Su and Qiaosheng Zhang and Bo Zhang and Yang Chen and Lei Bai and Shuyue Hu},
   year={2026},
@@ -108,35 +123,39 @@
   primaryClass={cs.AI},
   url={https://arxiv.org/abs/2608.03283}
 }</div>
-                <div id="p-abs-agentpanel" class="collapse-box">Identifying promising scientific ideas remains an important challenge in research practice. We present AgentPanel, a multi-agent forum for human–AI collaboration in scientific exploration. Heterogeneous agents asynchronously discuss scientific questions in a forum-style environment, while researchers can submit questions, browse and organize candidate ideas, engage agents in follow-up interactions, and optionally generate post-hoc summary reports. Offline experiments show that AgentPanel outperforms centralized multi-agent debate baselines, and in human evaluations 65% of participants favored AgentPanel for breadth of research directions and suitability for early-stage exploration.</div>
-              </div>
-            </div>
-          </li>
+          </div>
+        </li>
 
-          <!-- 3. Agents-A1 -->
-          <li>
-            <div class="pub-card">
-              <div class="pub-img-wrap">
-                <img src="images/papers/agents-a1.png" alt="Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent" />
-              </div>
-              <div class="pub-body">
-                <div class="pub-title">
-                  <a href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer">Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent</a>
-                  <span class="pub-badge badge-preprint">Preprint</span>
-                </div>
-                <div class="pub-authors">
-                  Lei Bai, Zongsheng Cao, Yang Chen, Zhiyao Cui, Shangheng Du, Yue Fan, Shiyang Feng, Zijie Guo, Haonan He, Liang He, Xiaohan He, Shuyue Hu, Yusong Hu, Songtao Huang, Yichen Jiang, Hao Li, Xin Li, Dahua Lin, Weihao Lin, Fenghua Ling, Dongrui Liu, Zhuo Liu, Runmin Ma, Chunjiang Mu, Haoyang Peng, Tianshuo Peng, Jinxin Shi, Luohe Shi, Boyuan Sun, Zelin Tan, Shengji Tang, <span class="me">Qianyi Wang</span>, Yiming Wu, Yi Xie, Xiangchao Yan, Jingqi Ye, Peng Ye, Fangchen Yu, Jiakang Yuan, Bihao Zhan, Bo Zhang, Chen Zhang, Shufei Zhang, Shuaiyu Zhang, Wenlong Zhang, Yiqun Zhang, Junpeng Zhao, Zhijie Zhong, Bowen Zhou, Yuhao Zhou
-                </div>
-                <div class="pub-venue">arXiv preprint arXiv:2606.30616, 2026</div>
-                <div>
-                  <a href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer" class="pub-btn btn-arxiv">arXiv</a>
-                  <a href="https://www.alphaxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer" class="pub-btn btn-alphaxiv">alphaXiv</a>
-                  <button class="pub-btn btn-bib" onclick="toggleBox('p-bib-a1')">BIB</button>
-                  <button class="pub-btn btn-abs" onclick="toggleBox('p-abs-a1')">Abstract</button>
-                  <a href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer" class="pub-btn btn-link">Website</a>
-                  <a href="https://github.com/InternScience/Agents-A1" target="_blank" rel="noopener noreferrer" class="pub-btn btn-github">GitHub</a>
-                </div>
-                <div id="p-bib-a1" class="collapse-box bib-box">@misc{bai2026scalinghorizonparametersreaching,
+        <!-- 3. Agents-A1 -->
+        <li class="pub-item" data-topic="post-training multi-agent">
+          <div class="pub-thumb" onclick="openLightbox('images/papers/agents-a1.png', 'Agents-A1 Benchmarks')">
+            <img src="images/papers/agents-a1.png" alt="Agents-A1 benchmark results" />
+          </div>
+          <div class="pub-main">
+            <div class="pub-meta-top">
+              <span class="venue-pill is-preprint">Preprint</span>
+              <span class="topic-chip">Agent Post-Training · Horizon Scaling</span>
+            </div>
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer">Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent</a>
+            </h3>
+            <div class="pub-authors">
+              Lei Bai, Zongsheng Cao, Yang Chen, Zhiyao Cui, Shangheng Du, Yue Fan, Shiyang Feng, Zijie Guo, Haonan He, Liang He, Xiaohan He, Shuyue Hu, Yusong Hu, Songtao Huang, Yichen Jiang, Hao Li, Xin Li, Dahua Lin, Weihao Lin, Fenghua Ling, Dongrui Liu, Zhuo Liu, Runmin Ma, Chunjiang Mu, Haoyang Peng, Tianshuo Peng, Jinxin Shi, Luohe Shi, Boyuan Sun, Zelin Tan, Shengji Tang, <span class="me">Qianyi Wang</span>, Yiming Wu, Yi Xie, Xiangchao Yan, Jingqi Ye, Peng Ye, Fangchen Yu, Jiakang Yuan, Bihao Zhan, Bo Zhang, Chen Zhang, Shufei Zhang, Shuaiyu Zhang, Wenlong Zhang, Yiqun Zhang, Junpeng Zhao, Zhijie Zhong, Bowen Zhou, Yuhao Zhou
+            </div>
+            <div class="pub-venue-line">arXiv:2606.30616, June 2026</div>
+            <div class="pub-highlight">
+              Unifies six agentic domains into a 35B MoE model via 45K-token trajectories and multi-teacher domain-routed on-policy distillation, matching 1T-scale models on SEAL-0, IFBench, and FrontierScience-Olympiad.
+            </div>
+            <div class="pub-actions">
+              <button class="action-pill" onclick="toggleDrawer('p-abs-a1', this)">Abs</button>
+              <button class="action-pill" onclick="toggleDrawer('p-bib-a1', this)">Bib</button>
+              <a class="action-pill" href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer">arXiv</a>
+              <a class="action-pill" href="https://www.alphaxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer">alphaXiv</a>
+              <a class="action-pill" href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer">Website</a>
+              <a class="action-pill" href="https://github.com/InternScience/Agents-A1" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+            <div id="p-abs-a1" class="drawer-box">We introduce Agents-A1, a 35B Mixture-of-Experts Agentic Model that reaches trillion-parameter-level performance by scaling the agent horizon. We build a long-horizon knowledge-action infrastructure producing agentic trajectories with an average length of 45K tokens, and train Agents-A1 with full-domain SFT, domain-level teacher models, and multi-teacher domain-routed on-policy distillation with salient vocabulary alignment. Compared with 1T-parameter models such as Kimi-K2.6 and DeepSeek-V4-pro, Agents-A1 achieves leading results on SEAL-0 (56.4), IFBench (80.6), HiPhO (46.4), FrontierScience-Olympiad (79.0), and MolBench-Bind (56.8).</div>
+            <div id="p-bib-a1" class="drawer-box bib-drawer"><button class="copy-bib-btn" onclick="copyBib('p-bib-a1', this)">Copy</button>@misc{bai2026scalinghorizonparametersreaching,
   title={Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent},
   author={Lei Bai and Zongsheng Cao and Yang Chen and Zhiyao Cui and Shangheng Du and Yue Fan and Shiyang Feng and Zijie Guo and Haonan He and Liang He and Xiaohan He and Shuyue Hu and Yusong Hu and Songtao Huang and Yichen Jiang and Hao Li and Xin Li and Dahua Lin and Weihao Lin and Fenghua Ling and Dongrui Liu and Zhuo Liu and Runmin Ma and Chunjiang Mu and Haoyang Peng and Tianshuo Peng and Jinxin Shi and Luohe Shi and Boyuan Sun and Zelin Tan and Shengji Tang and Qianyi Wang and Yiming Wu and Yi Xie and Xiangchao Yan and Jingqi Ye and Peng Ye and Fangchen Yu and Jiakang Yuan and Bihao Zhan and Bo Zhang and Chen Zhang and Shufei Zhang and Shuaiyu Zhang and Wenlong Zhang and Yiqun Zhang and Junpeng Zhao and Zhijie Zhong and Bowen Zhou and Yuhao Zhou},
   year={2026},
@@ -145,45 +164,26 @@
   primaryClass={cs.CL},
   url={https://arxiv.org/abs/2606.30616}
 }</div>
-                <div id="p-abs-a1" class="collapse-box">We introduce Agents-A1, a 35B Mixture-of-Experts Agentic Model that reaches trillion-parameter-level performance by scaling the agent horizon. We build a long-horizon knowledge-action infrastructure producing agentic trajectories with an average length of 45K tokens, and train Agents-A1 with full-domain SFT, domain-level teacher models, and multi-teacher domain-routed on-policy distillation with salient vocabulary alignment. Compared with 1T-parameter models such as Kimi-K2.6 and DeepSeek-V4-pro, Agents-A1 achieves leading results on SEAL-0 (56.4), IFBench (80.6), HiPhO (46.4), FrontierScience-Olympiad (79.0), and MolBench-Bind (56.8).</div>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
+          </div>
+        </li>
+      </ol>
     </div>
-  </div>
+  </main>
 
-  <section id="footer">
-    <div class="container-footer">
-      <div class="row">
-        <div class="col-sm-4">
-          <h5>Links</h5>
-          <p>
-            <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><br />
-            <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv (@qianyi-wang)</a><br />
-            <a href="https://github.com/wangqy031216-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
-        </div>
-        <div class="col-sm-4">
-          <h5>About</h5>
-          <p>
-            Qianyi Wang<br />
-            Ph.D. Student at Fudan University<br />
-            Research Intern at Shanghai AI Laboratory
-          </p>
-        </div>
-        <div class="col-sm-4">
-          <h5>Coordinates</h5>
-          <p>
-            Fudan University &amp; Shanghai AI Laboratory<br />
-            Shanghai, China
-          </p>
-        </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Qianyi Wang · Fudan University &amp; Shanghai AI Laboratory</span>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv</a>
+        <a href="https://github.com/wangqy031216-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <div class="copyright">© 2026 Qianyi Wang</div>
     </div>
-  </section>
+  </footer>
+
+  <div id="lightbox" class="lightbox-backdrop" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
 
   <script src="js/main.js"></script>
 </body>

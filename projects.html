@@ -3,133 +3,129 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Projects - Qianyi Wang</title>
+  <title>Projects · Qianyi Wang</title>
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link href="css/site.css" rel="stylesheet" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress"></div>
 
-  <nav class="navbar sticky-top navbar-expand-lg bg-theme" data-bs-theme="dark">
-    <a class="navbar-brand" href="index.html">
-      <img src="images/avatar.png" width="30" height="30" alt="Qianyi Wang" />
-      Qianyi Wang
-    </a>
-    <button class="navbar-toggler" type="button" onclick="toggleMobileNav()" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarMain">
-      <div class="navbar-nav me-auto">
-        <a class="nav-item nav-link" href="index.html">Home</a>
-        <a class="nav-item nav-link" href="about.html">About</a>
-        <a class="nav-item nav-link active" href="projects.html">Projects</a>
-        <a class="nav-item nav-link" href="allnews.html">News</a>
-        <a class="nav-item nav-link" href="publications.html">Publications</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">Qianyi Wang<span class="brand-dot">.</span></a>
+      <div class="header-right">
+        <nav class="site-nav" id="site-nav">
+          <a href="index.html">Home</a>
+          <a href="publications.html">Publications</a>
+          <a class="active" href="projects.html">Projects</a>
+          <a href="allnews.html">News</a>
+          <a href="about.html">Bio &amp; CV</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+        <button class="mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <div class="container-fluid page-container">
-    <div class="row">
-      <div class="col-12">
-        <h2 class="page-section-title">Projects</h2>
+  <main class="page-shell">
+    <div class="subpage-wrap">
+      <h1 class="page-title">Projects &amp; Open Source</h1>
+      <p class="page-subtitle">Agentic harnesses, human–AI discovery platforms, foundation models, and machine-verified Lean 4 artifacts.</p>
 
-        <!-- AgentPanel -->
-        <div class="proj-card">
-          <div class="proj-img-wrap">
-            <img src="images/papers/agentpanel.png" alt="AgentPanel" />
-          </div>
-          <div class="proj-body">
-            <div class="proj-title">
-              <a href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer">AgentPanel</a>
-              <span class="proj-badge">Multi-Agent Forum</span>
-            </div>
-            <div class="proj-role">Core Contributor</div>
-            <p>A forum-style multi-agent platform for human–AI collaboration in exploring scientific questions, enabling heterogeneous agents to asynchronously discuss, debate, and synthesize diverse research directions alongside human researchers.</p>
-            <div>
-              <a href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer" class="pub-btn btn-link">Website</a>
-              <a href="https://github.com/InternScience/AgentPanel" target="_blank" rel="noopener noreferrer" class="pub-btn btn-github">GitHub</a>
-              <a href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer" class="pub-btn btn-arxiv">arXiv</a>
-            </div>
-          </div>
-        </div>
-
+      <div class="project-grid">
         <!-- Turing Agent -->
-        <div class="proj-card">
-          <div class="proj-img-wrap">
+        <article class="project-card">
+          <div class="pub-thumb" onclick="openLightbox('images/papers/turing-agent.png', 'Turing Agent')">
             <img src="images/papers/turing-agent.png" alt="Turing Agent" />
           </div>
-          <div class="proj-body">
-            <div class="proj-title">
-              <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">Turing Agent</a>
-              <span class="proj-badge">AI4Math · Formal Verification</span>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill is-preprint">Preprint</span>
+              <span class="topic-chip">AI4Math · Lean 4</span>
             </div>
-            <div class="proj-role">Core Contributor</div>
-            <p>A two-scale agentic harness orchestrating theorem formalization and Lean 4 proof formalization via recursive DAG decomposition, parallel verification, experience extraction, and selective semantic review for frontier mathematics and TCS.</p>
-            <div>
-              <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" class="pub-btn btn-arxiv">arXiv</a>
-              <a href="https://www.alphaxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" class="pub-btn btn-alphaxiv">alphaXiv</a>
+            <h3 class="pub-title" style="margin-bottom: 5px;">
+              <a href="https://github.com/wangqy031216-cloud/turing-agent" target="_blank" rel="noopener noreferrer">Turing Agent</a>
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0 0 10px 0;">
+              Two-scale agentic harness orchestrating theorem formalization and Lean 4 proof verification via recursive DAG decomposition, parallel verification, and selective semantic review—including complete zero-<code>sorry</code> Lean 4 formalizations for frontier TCS problems.
+            </p>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://github.com/wangqy031216-cloud/turing-agent" target="_blank" rel="noopener noreferrer">Code</a>
+              <a class="action-pill" href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">arXiv</a>
+              <a class="action-pill" href="https://github.com/wangqy031216-cloud/qcsd-subexponential-lean" target="_blank" rel="noopener noreferrer">QCSD Lean 4</a>
+              <a class="action-pill" href="https://github.com/wangqy031216-cloud/openai-math-lean-proofs" target="_blank" rel="noopener noreferrer">OpenAI TCS Proofs</a>
             </div>
           </div>
-        </div>
+        </article>
+
+        <!-- AgentPanel -->
+        <article class="project-card">
+          <div class="pub-thumb" onclick="openLightbox('images/papers/agentpanel.png', 'AgentPanel')">
+            <img src="images/papers/agentpanel.png" alt="AgentPanel" />
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">DAI 2026</span>
+              <span class="topic-chip">Multi-Agent Forum</span>
+            </div>
+            <h3 class="pub-title" style="margin-bottom: 5px;">
+              <a href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer">AgentPanel</a>
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0 0 10px 0;">
+              Decentralized multi-agent forum for human–AI collaboration in exploring scientific questions, hosting over 1,500 asynchronous research threads across heterogeneous foundation models.
+            </p>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer">Website</a>
+              <a class="action-pill" href="https://github.com/InternScience/AgentPanel" target="_blank" rel="noopener noreferrer">Code</a>
+              <a class="action-pill" href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer">arXiv</a>
+            </div>
+          </div>
+        </article>
 
         <!-- Agents-A1 -->
-        <div class="proj-card">
-          <div class="proj-img-wrap">
+        <article class="project-card">
+          <div class="pub-thumb" onclick="openLightbox('images/papers/agents-a1.png', 'Agents-A1')">
             <img src="images/papers/agents-a1.png" alt="Agents-A1" />
           </div>
-          <div class="proj-body">
-            <div class="proj-title">
-              <a href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer">Agents-A1</a>
-              <span class="proj-badge">Agentic Foundation Model</span>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill is-preprint">Preprint</span>
+              <span class="topic-chip">Agentic Foundation Model</span>
             </div>
-            <div class="proj-role">Contributor</div>
-            <p>A 35B Mixture-of-Experts agentic model built to scale heterogeneous long-horizon capabilities across search, coding, and scientific discovery via 45K-token trajectories and multi-teacher domain-routed on-policy distillation.</p>
-            <div>
-              <a href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer" class="pub-btn btn-link">Website</a>
-              <a href="https://github.com/InternScience/Agents-A1" target="_blank" rel="noopener noreferrer" class="pub-btn btn-github">GitHub</a>
-              <a href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer" class="pub-btn btn-arxiv">arXiv</a>
+            <h3 class="pub-title" style="margin-bottom: 5px;">
+              <a href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer">Agents-A1</a>
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0 0 10px 0;">
+              35B Mixture-of-Experts agentic model built to scale heterogeneous long-horizon capabilities across search, coding, and scientific discovery via 45K-token trajectories and multi-teacher domain-routed on-policy distillation.
+            </p>
+            <div class="pub-actions">
+              <a class="action-pill" href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer">Website</a>
+              <a class="action-pill" href="https://github.com/InternScience/Agents-A1" target="_blank" rel="noopener noreferrer">Code</a>
+              <a class="action-pill" href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer">arXiv</a>
             </div>
           </div>
-        </div>
-
+        </article>
       </div>
     </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Qianyi Wang · Fudan University &amp; Shanghai AI Laboratory</span>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv</a>
+        <a href="https://github.com/wangqy031216-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox-backdrop" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
   </div>
-
-  <section id="footer">
-    <div class="container-footer">
-      <div class="row">
-        <div class="col-sm-4">
-          <h5>Links</h5>
-          <p>
-            <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><br />
-            <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv (@qianyi-wang)</a><br />
-            <a href="https://github.com/wangqy031216-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
-        </div>
-        <div class="col-sm-4">
-          <h5>About</h5>
-          <p>
-            Qianyi Wang<br />
-            Ph.D. Student at Fudan University<br />
-            Research Intern at Shanghai AI Laboratory
-          </p>
-        </div>
-        <div class="col-sm-4">
-          <h5>Coordinates</h5>
-          <p>
-            Fudan University &amp; Shanghai AI Laboratory<br />
-            Shanghai, China
-          </p>
-        </div>
-      </div>
-      <div class="copyright">© 2026 Qianyi Wang</div>
-    </div>
-  </section>
 
   <script src="js/main.js"></script>
 </body>
