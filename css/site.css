@@ -5,41 +5,41 @@
    - Sticky left profile card + timeline & 1-line paper highlights (boZhang.github.io) */
 
 :root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface-alt: #f3f2ee;
-  --ink: #181c20;
-  --ink-secondary: #464e56;
-  --ink-muted: #737c86;
+  --bg: #f8f7f3;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-alt: #f2f1ec;
+  --ink: #161a1f;
+  --ink-secondary: #454d56;
+  --ink-muted: #717a84;
   --accent: #274c6e;
   --accent-hover: #19354f;
   --accent-soft: #e7eff6;
-  --line: #e4e2dc;
-  --line-subtle: #eeece6;
-  --pill-prep-bg: #eceae4;
-  --pill-prep-fg: #4b5259;
-  --header-bg: rgba(250, 249, 246, 0.88);
-  --shadow-sm: 0 2px 10px rgba(20, 28, 36, 0.04);
-  --shadow-md: 0 8px 26px rgba(20, 28, 36, 0.08);
+  --line: rgba(22, 28, 36, 0.09);
+  --line-subtle: rgba(22, 28, 36, 0.055);
+  --pill-prep-bg: #ebe9e2;
+  --pill-prep-fg: #495057;
+  --header-bg: rgba(248, 247, 243, 0.82);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px -6px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 32px -8px rgba(39, 76, 110, 0.11);
 }
 
 html[data-theme="dark"] {
-  --bg: #121519;
-  --surface: #191d23;
-  --surface-alt: #20262e;
+  --bg: #0e1116;
+  --surface: rgba(22, 27, 34, 0.92);
+  --surface-alt: #1b212a;
   --ink: #eceff4;
   --ink-secondary: #b4bcc6;
   --ink-muted: #828c98;
   --accent: #7aa6d1;
   --accent-hover: #9ec1e4;
-  --accent-soft: #213040;
-  --line: #2a313b;
-  --line-subtle: #222831;
-  --pill-prep-bg: #262c35;
+  --accent-soft: #1f2e3d;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-subtle: rgba(255, 255, 255, 0.055);
+  --pill-prep-bg: #232a34;
   --pill-prep-fg: #b8c0ca;
-  --header-bg: rgba(18, 21, 25, 0.88);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.4);
+  --header-bg: rgba(14, 17, 22, 0.82);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 *,
@@ -62,23 +62,49 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
   transition: background-color 0.22s ease, color 0.22s ease;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle atmospheric wash on light mode only (non-intrusive, not cartoon borders) */
-html:not([data-theme="dark"]) body::before {
+/* Layer 1: Soft Horizon Ambient Light (echoing warm sunset & coastal slate in portrait) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(700px 440px at 15% -4%, rgba(236, 164, 112, 0.16), transparent 72%),
+    radial-gradient(780px 480px at 85% -4%, rgba(68, 118, 168, 0.15), transparent 74%),
+    radial-gradient(600px 500px at 50% 100%, rgba(68, 118, 168, 0.05), transparent 70%);
+}
+
+html[data-theme="dark"] body::before {
+  background:
+    radial-gradient(700px 420px at 16% -6%, rgba(214, 135, 86, 0.10), transparent 72%),
+    radial-gradient(780px 460px at 84% -6%, rgba(88, 144, 204, 0.13), transparent 74%);
+}
+
+/* Layer 2: Radial-Masked Architectural Coordinate Grid (subtle math/blueprint precision) */
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(39, 76, 110, 0.045), transparent 70%),
-    linear-gradient(90deg, rgba(250,249,246,0.82) 0%, rgba(250,249,246,0.97) 14%, #faf9f6 20%, #faf9f6 80%, rgba(250,249,246,0.97) 86%, rgba(250,249,246,0.82) 100%),
-    url('../images/bg.jpg');
-  background-size: cover;
-  background-position: center top;
+    linear-gradient(to right, rgba(39, 76, 110, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 76, 110, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 86% 56% at 50% 0%, #000 12%, rgba(0, 0, 0, 0.35) 48%, transparent 80%);
+  mask-image: radial-gradient(ellipse 86% 56% at 50% 0%, #000 12%, rgba(0, 0, 0, 0.35) 48%, transparent 80%);
+}
+
+html[data-theme="dark"] body::after {
+  background-image:
+    linear-gradient(to right, rgba(148, 184, 222, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 184, 222, 0.055) 1px, transparent 1px);
 }
 
 a {
