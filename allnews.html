@@ -7,49 +7,82 @@
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link href="css/site.css?v=4" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="css/site.css?v=13" rel="stylesheet" />
 </head>
 <body>
-  <div id="scroll-progress" class="scroll-progress"></div>
+  <div id="scroll-progress" class="scroll-progress" data-glass-skip=""></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-brand" href="index.html">Qianyi Wang<span class="brand-dot">.</span></a>
-      <div class="header-right">
-        <nav class="site-nav" id="site-nav">
-          <a href="index.html">Home</a>
-          <a href="publications.html">Publications</a>
-          <a class="active" href="allnews.html">News</a>
-          <a href="about.html">Bio &amp; CV</a>
+      <a class="site-brand" href="index.html">
+        Qianyi Wang<span class="brand-dot">.</span>
+      </a>
+
+      <div class="nav-dock">
+        <nav class="site-nav" id="site-nav" role="tablist" aria-label="Primary navigation" data-lg="lens">
+          <a role="tab" aria-selected="false" href="index.html">
+            <span class="nav-label">Home</span>
+          </a>
+          <a role="tab" aria-selected="false" href="publications.html">
+            <span class="nav-label">Publications</span>
+          </a>
+          <a class="active" role="tab" aria-selected="true" href="allnews.html">
+            <span class="nav-highlight" data-glass-highlight="" aria-hidden="true"></span>
+            <span class="nav-label">News</span>
+          </a>
+          <a role="tab" aria-selected="false" href="about.html">
+            <span class="nav-label">Bio &amp; CV</span>
+          </a>
         </nav>
-        <button id="theme-toggle" class="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
-        <button class="mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      </div>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-glass-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span class="theme-icon-slot" aria-hidden="true"></span>
+        </button>
+        <button id="mobile-menu-btn" class="icon-glass-btn mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Menu" aria-expanded="false">
+          <span class="hamburger-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
     </div>
   </header>
 
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay" data-glass-skip="" onclick="if(event.target===this)toggleMobileNav()">
+    <nav class="mobile-nav-links" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="publications.html">Publications</a>
+      <a class="active" href="allnews.html">News</a>
+      <a href="about.html">Bio &amp; CV</a>
+    </nav>
+  </div>
+
   <main class="page-shell">
     <div class="subpage-wrap">
-      <h1 class="page-title">News</h1>
-      <p class="page-subtitle">Recent updates, preprints, and academic milestones.</p>
+      <div class="page-hero reveal">
+        <span class="section-eyebrow">Timeline</span>
+        <h1 class="page-title">News</h1>
+        <p class="page-subtitle">Recent updates, preprints, and academic milestones.</p>
+      </div>
 
-      <div class="news-list">
-        <div class="news-row">
-          <span class="news-date">2026.11</span>
-          <span class="news-text">Released our preprint <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer"><em>Turing Agent: Agentic Formal Verification for Mathematical Research</em></a> on arXiv.</span>
-        </div>
-        <div class="news-row">
-          <span class="news-date">2026.09</span>
-          <span class="news-text">Our paper <a href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer"><em>AgentPanel: Toward a New Paradigm for Human–AI Collaboration in Exploring Scientific Questions</em></a> was accepted to <span class="news-venue-badge">DAI 2026</span> (Industry Track). Live forum at <a href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer">agentpanel.discovery.intern-ai.org.cn</a>.</span>
-        </div>
-        <div class="news-row">
-          <span class="news-date">2026.09</span>
-          <span class="news-text">Began my Ph.D. studies at Fudan University and Shanghai Artificial Intelligence Laboratory, Shanghai.</span>
-        </div>
-        <div class="news-row">
-          <span class="news-date">2026.06</span>
-          <span class="news-text">Released <a href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer"><em>Agents-A1</em></a> (“Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent”) and graduated from Northwestern Polytechnical University (NWPU) with a B.Sc. in Computer Science and Technology.</span>
+      <div class="news-card glass-card reveal">
+        <div class="news-list">
+          <div class="news-row">
+            <span class="news-date">2026.11</span>
+            <span class="news-text">Released our preprint <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer"><em>Turing Agent: Agentic Formal Verification for Mathematical Research</em></a> on arXiv.</span>
+          </div>
+          <div class="news-row">
+            <span class="news-date">2026.09</span>
+            <span class="news-text">Our paper <a href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer"><em>AgentPanel: Toward a New Paradigm for Human–AI Collaboration in Exploring Scientific Questions</em></a> was accepted to <span class="news-venue-badge">DAI 2026</span> (Industry Track). Live forum at <a href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer">agentpanel.discovery.intern-ai.org.cn</a>.</span>
+          </div>
+          <div class="news-row">
+            <span class="news-date">2026.09</span>
+            <span class="news-text">Began my Ph.D. studies at Fudan University and Shanghai Artificial Intelligence Laboratory, Shanghai.</span>
+          </div>
+          <div class="news-row">
+            <span class="news-date">2026.06</span>
+            <span class="news-text">Released <a href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer"><em>Agents-A1</em></a> (“Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent”) and graduated from Northwestern Polytechnical University (NWPU) with a B.Sc. in Computer Science and Technology.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -66,6 +99,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/liquid-glass.js?v=13"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>

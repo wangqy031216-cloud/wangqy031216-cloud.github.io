@@ -1,78 +1,366 @@
+/* Personal Academic Homepage — Qianyi Wang (Liquid Glass Runtime Controller) */
+
 (function () {
   var saved = localStorage.getItem('qw-theme');
   if (saved === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.classList.add('dark');
   }
 })();
 
-function updateThemeIcon() {
+function isDarkMode() {
+  return document.documentElement.getAttribute('data-theme') === 'dark';
+}
+
+function updateThemeIcon(animate) {
   var btn = document.getElementById('theme-toggle');
   if (!btn) return;
-  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  btn.innerHTML = isDark
-    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  var slot = btn.querySelector('.theme-icon-slot');
+  if (!slot) {
+    slot = document.createElement('span');
+    slot.className = 'theme-icon-slot';
+    slot.setAttribute('aria-hidden', 'true');
+    slot.style.display = 'inline-flex';
+    btn.appendChild(slot);
+  }
+  var dark = isDarkMode();
+  var svg = dark
+    ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+    : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  slot.innerHTML = animate ? '<span class="icon-orbit-in">' + svg + '</span>' : svg;
+  btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+}
+
+function applyThemeState(toDark) {
+  if (toDark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('qw-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('qw-theme', 'light');
+  }
+  updateThemeIcon(true);
 }
 
 function toggleTheme() {
-  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  if (isDark) {
-    document.documentElement.removeAttribute('data-theme');
-    localStorage.setItem('qw-theme', 'light');
+  var toDark = !isDarkMode();
+  var btn = document.getElementById('theme-toggle');
+  if (window.LiquidGlass && window.LiquidGlass.sweepTheme) {
+    window.LiquidGlass.sweepTheme(btn, toDark, function () {
+      applyThemeState(toDark);
+    });
   } else {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    localStorage.setItem('qw-theme', 'dark');
+    applyThemeState(toDark);
   }
-  updateThemeIcon();
 }
 
+/* Smooth Spring-Height + Optical De-Blur Accordion Drawer for Abs / Bib */
 function toggleDrawer(boxId, btnEl) {
   var el = document.getElementById(boxId);
   if (!el) return;
-  var isOpen = el.classList.toggle('open');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var opening = !el.classList.contains('open');
+
+  if (el._drawerTimer) {
+    clearTimeout(el._drawerTimer);
+    el._drawerTimer = 0;
+  }
+
   if (btnEl) {
-    btnEl.classList.toggle('active', isOpen);
+    btnEl.classList.toggle('active', opening);
+    btnEl.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    if (window.LiquidGlass && window.LiquidGlass.pulseElement) {
+      window.LiquidGlass.pulseElement(btnEl);
+    }
+  }
+
+  var list = el.closest('.pub-list');
+
+  if (reduced) {
+    el.classList.toggle('open', opening);
+    if (window.LiquidGlass && list) window.LiquidGlass.followGlass(list);
+    return;
+  }
+
+  if (opening) {
+    el.classList.add('open');
+    el.style.transition = 'none';
+    el.style.height = 'auto';
+    el.style.overflow = 'hidden';
+    var targetH = el.scrollHeight;
+    el.style.height = '0px';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-6px) scale(0.988)';
+    el.style.filter = 'blur(6px)';
+    void el.offsetHeight;
+
+    el.style.transition = 'height 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms cubic-bezier(0.22, 1, 0.36, 1)';
+    el.style.height = targetH + 'px';
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0) scale(1)';
+    el.style.filter = 'blur(0px)';
+
+    el._drawerTimer = setTimeout(function () {
+      el.style.height = '';
+      el.style.overflow = '';
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.filter = '';
+      el.style.opacity = '';
+    }, 400);
+  } else {
+    var curH = el.scrollHeight;
+    el.style.transition = 'none';
+    el.style.height = curH + 'px';
+    el.style.overflow = 'hidden';
+    void el.offsetHeight;
+
+    el.style.transition = 'height 260ms cubic-bezier(0.32, 0.72, 0, 1), opacity 200ms cubic-bezier(0.32, 0.72, 0, 1), transform 240ms cubic-bezier(0.32, 0.72, 0, 1), filter 200ms ease-out';
+    el.style.height = '0px';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-5px) scale(0.99)';
+    el.style.filter = 'blur(5px)';
+
+    el._drawerTimer = setTimeout(function () {
+      el.classList.remove('open');
+      el.style.height = '';
+      el.style.overflow = '';
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.filter = '';
+      el.style.opacity = '';
+    }, 280);
   }
 }
 
 function copyBib(boxId, btnEl) {
   var box = document.getElementById(boxId);
   if (!box) return;
-  var code = box.innerText.replace(/^Copy(ied!)?\s*/i, '').trim();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).then(function () {
-      var orig = btnEl.textContent;
+  var code = box.innerText.replace(/^Cop(y|ied!)\s*/i, '').trim();
+  var done = function () {
+    if (window.LiquidGlass && window.LiquidGlass.swapText) {
+      window.LiquidGlass.swapText(btnEl, 'Copied!');
+      window.LiquidGlass.pulseElement(btnEl);
+      setTimeout(function () {
+        window.LiquidGlass.swapText(btnEl, 'Copy');
+      }, 1600);
+    } else {
       btnEl.textContent = 'Copied!';
       setTimeout(function () {
-        btnEl.textContent = orig;
-      }, 1500);
-    });
+        btnEl.textContent = 'Copy';
+      }, 1600);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done);
   }
 }
 
-function searchPubs(query) {
-  var q = (query || '').toLowerCase().trim();
+/* Unified Publications Filter (GlassTabs Lens Topic + Optional Live Search + Staggered Blur-Spring) */
+var activePubTopic = 'all';
+
+function applyPubFilters(animateCards) {
+  var input = document.getElementById('pub-search-input');
+  var q = input ? input.value.toLowerCase().trim() : '';
   var items = document.querySelectorAll('.pub-list .pub-item');
   var visibleCount = 0;
+
   items.forEach(function (item) {
+    var topics = (item.getAttribute('data-topic') || '').toLowerCase();
     var text = item.textContent.toLowerCase();
-    var match = !q || text.indexOf(q) !== -1;
-    item.style.display = match ? '' : 'none';
-    if (match) visibleCount++;
+    var topicMatch = activePubTopic === 'all' || topics.indexOf(activePubTopic) !== -1;
+    var queryMatch = !q || text.indexOf(q) !== -1;
+    var show = topicMatch && queryMatch;
+    item.style.display = show ? '' : 'none';
+    if (show) {
+      if (animateCards) {
+        item.classList.remove('pub-filter-in');
+        item.style.setProperty('--filter-delay', (visibleCount * 55) + 'ms');
+        void item.offsetWidth;
+        item.classList.add('pub-filter-in');
+      }
+      visibleCount++;
+    }
   });
+
   var emptyMsg = document.getElementById('pub-empty-msg');
   if (emptyMsg) {
     emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
   }
+
+  if (window.LiquidGlass) {
+    var list = document.querySelector('.pub-list');
+    if (list && window.LiquidGlass.refreshScope) {
+      window.setTimeout(function () {
+        if (window.LiquidGlass && window.LiquidGlass.refreshScope) {
+          window.LiquidGlass.refreshScope(list, false);
+        }
+      }, 420);
+    }
+  }
 }
 
+function searchPubs() {
+  applyPubFilters(false);
+}
+
+function selectTopicTab(tabBtn, topic) {
+  var group = tabBtn.closest('[data-lg="lens"]');
+  if (!group) return;
+  activePubTopic = topic;
+
+  var tabs = group.querySelectorAll('[role="radio"]');
+  tabs.forEach(function (btn) {
+    var selected = btn === tabBtn;
+    btn.setAttribute('aria-checked', selected ? 'true' : 'false');
+    var hl = btn.querySelector('[data-glass-highlight]');
+    if (selected && !hl) {
+      var span = document.createElement('span');
+      span.className = 'tab-highlight';
+      span.setAttribute('data-glass-highlight', '');
+      span.setAttribute('aria-hidden', 'true');
+      btn.insertBefore(span, btn.firstChild);
+    } else if (!selected && hl) {
+      hl.remove();
+    }
+  });
+
+  if (window.LiquidGlass && window.LiquidGlass.syncLens) {
+    window.LiquidGlass.syncLens(group, true);
+  }
+  applyPubFilters(true);
+}
+
+/* Smooth Travelling Magnifying Lens Preview on Top Nav Click before Optical Focus-Shift Navigation */
+function initTopNavLens() {
+  var nav = document.getElementById('site-nav');
+  if (!nav) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var links = nav.querySelectorAll('a[role="tab"]');
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || reduced) return;
+      if (link.classList.contains('active')) return;
+      var href = link.getAttribute('href');
+      if (!href) return;
+      e.preventDefault();
+      links.forEach(function (a) {
+        var sel = a === link;
+        a.classList.toggle('active', sel);
+        a.setAttribute('aria-selected', sel ? 'true' : 'false');
+        var hl = a.querySelector('[data-glass-highlight]');
+        if (sel && !hl) {
+          var span = document.createElement('span');
+          span.className = 'nav-highlight';
+          span.setAttribute('data-glass-highlight', '');
+          span.setAttribute('aria-hidden', 'true');
+          a.insertBefore(span, a.firstChild);
+        } else if (!sel && hl) {
+          hl.remove();
+        }
+      });
+      var alreadyGlided = 'glassMoving' in nav.dataset;
+      if (window.LiquidGlass && window.LiquidGlass.syncLens) {
+        window.LiquidGlass.syncLens(nav, true);
+      }
+      window.setTimeout(function () {
+        window.location.href = href;
+      }, alreadyGlided ? 55 : 165);
+    });
+  });
+}
+
+/* Living GPU Ambient Aurora + Cursor-Tracking Iridescent Crystal Fresnel Rims + 3D Magnetic Tilt */
+function initLiquidLightEffects() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Inject living GPU ambient aurora orbs once
+  if (!document.querySelector('.ambient-aurora')) {
+    var aurora = document.createElement('div');
+    aurora.className = 'ambient-aurora';
+    aurora.setAttribute('aria-hidden', 'true');
+    aurora.setAttribute('data-glass-skip', '');
+    aurora.innerHTML =
+      '<div class="aurora-orb aurora-orb--warm"></div>' +
+      '<div class="aurora-orb aurora-orb--cool"></div>' +
+      '<div class="aurora-orb aurora-orb--cursor" id="aurora-cursor-orb"></div>';
+    document.body.insertBefore(aurora, document.body.firstChild);
+  }
+
+  // Skip pointer-following optics on coarse/touch-only pointers
+  if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+
+  var cursorOrb = document.getElementById('aurora-cursor-orb');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.glass-card'));
+  var pointerX = -999;
+  var pointerY = -999;
+  var rafId = 0;
+
+  var updateOptics = function () {
+    rafId = 0;
+    if (cursorOrb) {
+      cursorOrb.style.opacity = '0.75';
+      cursorOrb.style.transform = 'translate3d(' + (pointerX - 230) + 'px,' + (pointerY - 230) + 'px,0)';
+    }
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var r = card.getBoundingClientRect();
+      // Only update cards near or under the cursor (fast distance culling)
+      var pad = 220;
+      if (pointerX >= r.left - pad && pointerX <= r.right + pad && pointerY >= r.top - pad && pointerY <= r.bottom + pad) {
+        var lx = pointerX - r.left;
+        var ly = pointerY - r.top;
+        card.style.setProperty('--mx', lx.toFixed(1) + 'px');
+        card.style.setProperty('--my', ly.toFixed(1) + 'px');
+        var inside = lx >= 0 && lx <= r.width && ly >= 0 && ly <= r.height;
+        card.style.setProperty('--card-glow', inside ? '1' : '0.35');
+        if (card.classList.contains('pillar-card')) {
+          if (inside) {
+            var nx = (lx / Math.max(r.width, 1) - 0.5) * 2;
+            var ny = (ly / Math.max(r.height, 1) - 0.5) * 2;
+            card.style.setProperty('--tilt-x', (-ny * 3.2).toFixed(2) + 'deg');
+            card.style.setProperty('--tilt-y', (nx * 3.6).toFixed(2) + 'deg');
+          } else {
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+          }
+        }
+      } else if (card.style.getPropertyValue('--card-glow') !== '0') {
+        card.style.setProperty('--card-glow', '0');
+        if (card.classList.contains('pillar-card')) {
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+        }
+      }
+    }
+  };
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    if (!rafId) rafId = requestAnimationFrame(updateOptics);
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', function () {
+    if (cursorOrb) cursorOrb.style.opacity = '0';
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].style.setProperty('--card-glow', '0');
+    }
+  });
+}
+
+/* Lightbox Dialog */
 function openLightbox(src, alt) {
   var lb = document.getElementById('lightbox');
   var img = document.getElementById('lightbox-img');
+  var cap = document.getElementById('lightbox-caption-text');
   if (!lb || !img) return;
   img.src = src;
   img.alt = alt || '';
+  if (cap) cap.textContent = alt || '';
   lb.classList.add('open');
 }
 
@@ -81,13 +369,67 @@ function closeLightbox() {
   if (lb) lb.classList.remove('open');
 }
 
+/* Morphing Mobile Navigation Overlay */
 function toggleMobileNav() {
-  var nav = document.getElementById('site-nav');
-  if (nav) nav.classList.toggle('open');
+  var overlay = document.getElementById('mobile-nav-overlay');
+  var btn = document.getElementById('mobile-menu-btn');
+  if (!overlay) return;
+  var open = overlay.classList.toggle('open');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+/* Scroll Progress + Staggered Optical De-Blur Reveal */
+function initScrollReveal() {
+  var els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+        if (window.LiquidGlass && window.LiquidGlass.refreshScope) {
+          window.setTimeout(function () {
+            window.LiquidGlass.refreshScope(entry.target, true);
+          }, 560);
+        }
+      }
+    });
+  }, { rootMargin: '0px 0px 80px 0px', threshold: 0.02 });
+
+  var aboveIdx = 0;
+  els.forEach(function (el) {
+    var rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.94) {
+      var delay = aboveIdx * 90;
+      aboveIdx++;
+      window.setTimeout(function () {
+        el.classList.add('is-visible');
+      }, delay);
+    } else {
+      io.observe(el);
+    }
+  });
 }
 
 window.addEventListener('DOMContentLoaded', function () {
-  updateThemeIcon();
+  updateThemeIcon(false);
+  initScrollReveal();
+  initTopNavLens();
+  initLiquidLightEffects();
+
+  if (window.LiquidGlass && window.LiquidGlass.init) {
+    window.LiquidGlass.init(document);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        window.LiquidGlass.refreshAll(true, true);
+      });
+    }
+  }
 });
 
 window.addEventListener('scroll', function () {
@@ -96,8 +438,24 @@ window.addEventListener('scroll', function () {
   var docH = document.documentElement.scrollHeight - window.innerHeight;
   var pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
   bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-});
+}, { passive: true });
+
+window.addEventListener('resize', function () {
+  if (window.innerWidth > 760) {
+    var overlay = document.getElementById('mobile-nav-overlay');
+    var btn = document.getElementById('mobile-menu-btn');
+    if (overlay && overlay.classList.contains('open')) {
+      overlay.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  }
+}, { passive: true });
 
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'Escape') {
+    closeLightbox();
+    var overlay = document.getElementById('mobile-nav-overlay');
+    if (overlay && overlay.classList.contains('open')) toggleMobileNav();
+  }
 });

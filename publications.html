@@ -7,53 +7,105 @@
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link href="css/site.css?v=4" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="css/site.css?v=13" rel="stylesheet" />
 </head>
 <body>
-  <div id="scroll-progress" class="scroll-progress"></div>
+  <div id="scroll-progress" class="scroll-progress" data-glass-skip=""></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-brand" href="index.html">Qianyi Wang<span class="brand-dot">.</span></a>
-      <div class="header-right">
-        <nav class="site-nav" id="site-nav">
-          <a href="index.html">Home</a>
-          <a class="active" href="publications.html">Publications</a>
-          <a href="allnews.html">News</a>
-          <a href="about.html">Bio &amp; CV</a>
+      <a class="site-brand" href="index.html">
+        Qianyi Wang<span class="brand-dot">.</span>
+      </a>
+
+      <div class="nav-dock">
+        <nav class="site-nav" id="site-nav" role="tablist" aria-label="Primary navigation" data-lg="lens">
+          <a role="tab" aria-selected="false" href="index.html">
+            <span class="nav-label">Home</span>
+          </a>
+          <a class="active" role="tab" aria-selected="true" href="publications.html">
+            <span class="nav-highlight" data-glass-highlight="" aria-hidden="true"></span>
+            <span class="nav-label">Publications</span>
+          </a>
+          <a role="tab" aria-selected="false" href="allnews.html">
+            <span class="nav-label">News</span>
+          </a>
+          <a role="tab" aria-selected="false" href="about.html">
+            <span class="nav-label">Bio &amp; CV</span>
+          </a>
         </nav>
-        <button id="theme-toggle" class="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
-        <button class="mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+      </div>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-glass-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span class="theme-icon-slot" aria-hidden="true"></span>
+        </button>
+        <button id="mobile-menu-btn" class="icon-glass-btn mobile-menu-btn" type="button" onclick="toggleMobileNav()" aria-label="Menu" aria-expanded="false">
+          <span class="hamburger-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
     </div>
   </header>
 
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay" data-glass-skip="" onclick="if(event.target===this)toggleMobileNav()">
+    <nav class="mobile-nav-links" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="publications.html">Publications</a>
+      <a href="allnews.html">News</a>
+      <a href="about.html">Bio &amp; CV</a>
+    </nav>
+  </div>
+
   <main class="page-shell">
     <div class="subpage-wrap">
-      <h1 class="page-title">Publications</h1>
-      <p class="page-subtitle">
-        Full publication record also available on <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv</a>.
-      </p>
-
-      <div class="pub-search-wrap">
-        <svg class="pub-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input
-          id="pub-search-input"
-          class="pub-search-input"
-          type="search"
-          placeholder="Search by title, author, venue, or keyword..."
-          aria-label="Search publications"
-          oninput="searchPubs(this.value)"
-        />
+      <div class="page-hero reveal">
+        <span class="section-eyebrow">Research Archive</span>
+        <h1 class="page-title">Publications</h1>
+        <p class="page-subtitle">
+          Full publication record also available on <a href="https://scholar.google.com/citations?user=Z_zsB60AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a href="https://www.alphaxiv.org/@qianyi-wang" target="_blank" rel="noopener noreferrer">alphaXiv</a>.
+        </p>
       </div>
-      <p id="pub-empty-msg" class="pub-empty-msg">No matching publications found.</p>
+
+      <div class="pub-toolbar reveal">
+        <div class="pub-search-card glass-card">
+          <svg class="pub-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input
+            id="pub-search-input"
+            class="pub-search-input"
+            type="search"
+            placeholder="Search by title, author, venue, or keyword..."
+            aria-label="Search publications"
+            oninput="searchPubs(this.value)"
+          />
+        </div>
+
+        <div class="glass-tabs" role="radiogroup" aria-label="Filter publications by topic" data-lg="lens">
+          <button class="glass-tab" type="button" role="radio" aria-checked="true" onclick="selectTopicTab(this, 'all')">
+            <span class="tab-highlight" data-glass-highlight="" aria-hidden="true"></span>
+            <span class="tab-label">All</span>
+          </button>
+          <button class="glass-tab" type="button" role="radio" aria-checked="false" onclick="selectTopicTab(this, 'ai4math')">
+            <span class="tab-label">AI4Math</span>
+          </button>
+          <button class="glass-tab" type="button" role="radio" aria-checked="false" onclick="selectTopicTab(this, 'multi-agent')">
+            <span class="tab-label">Multi-Agent</span>
+          </button>
+          <button class="glass-tab" type="button" role="radio" aria-checked="false" onclick="selectTopicTab(this, 'post-training')">
+            <span class="tab-label">Post-Training</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="pub-empty-msg" class="pub-empty-msg glass-card">No matching publications found.</p>
 
       <ol class="pub-list">
         <!-- 1. Turing Agent -->
-        <li class="pub-item" data-topic="ai4math multi-agent">
-          <div class="pub-thumb" onclick="openLightbox('images/papers/turing-agent.png', 'Turing Agent Architecture')">
-            <img src="images/papers/turing-agent.png" alt="Turing Agent workflow" />
+        <li class="pub-item glass-card reveal" data-topic="ai4math multi-agent">
+          <div class="pub-thumb-shell" onclick="openLightbox('images/papers/turing-agent.png', 'Turing Agent Architecture')" title="Click to enlarge figure">
+            <div class="pub-thumb">
+              <img src="images/papers/turing-agent.png" alt="Turing Agent workflow" />
+            </div>
           </div>
           <div class="pub-main">
             <div class="pub-meta-top">
@@ -67,18 +119,15 @@
               Yang Chen, <span class="me">Qianyi Wang</span>, Ronghui Yang, Zhanhao Li, Yu Cong, Chen Zhang, Hangfan Zhang, Shao Zhang, Shuai Li, Toru Takisaka, Chao Xu, Yi Zhou, Zhihao Tang, Xiao Wang, Bo Zhang, Shuyue Hu
             </div>
             <div class="pub-venue-line">arXiv:2611.21299, November 2026</div>
-            <div class="pub-highlight">
-              Achieves 57–62% faithful formalization on Formal TCS Bench and completes Lean 4 formal verification of three previously unresolved TCS problems from OpenAI's October 2026 collection.
-            </div>
             <div class="pub-actions">
-              <button class="action-pill" onclick="toggleDrawer('p-abs-turing', this)">Abs</button>
-              <button class="action-pill" onclick="toggleDrawer('p-bib-turing', this)">Bib</button>
-              <a class="action-pill" href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">arXiv</a>
-              <a class="action-pill" href="https://www.alphaxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">alphaXiv</a>
-              <a class="action-pill" href="https://github.com/wangqy031216-cloud/turing-agent" target="_blank" rel="noopener noreferrer">Code</a>
+              <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('p-abs-turing', this)" data-lg="button" data-lg-tint="0.52">Abs</button>
+              <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('p-bib-turing', this)" data-lg="button" data-lg-tint="0.52">Bib</button>
+              <a class="action-pill" href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">arXiv</a>
+              <a class="action-pill" href="https://www.alphaxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">alphaXiv</a>
+              <a class="action-pill" href="https://github.com/wangqy031216-cloud/turing-agent" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">Code</a>
             </div>
             <div id="p-abs-turing" class="drawer-box">Large language models (LLMs) are rapidly advancing mathematical discovery, moving beyond benchmark-level problem solving to tackle frontier research problems. We introduce Turing Agent, an agent harness designed to orchestrate end-to-end formal verification of research-level mathematics. Its two-scale architecture integrates theorem formalization and proof formalization agents, empowered by structured proof decomposition, parallel verification, accumulated proof experience, and selective semantic review. Against direct generation and general-purpose coding harnesses, Turing Agent achieves 57–62% faithful formalization success on Formal TCS Bench and 83% overall pass@1 on a TCS-focused subset of RLMEval, and completes the formal verification of three previously unresolved TCS tasks from OpenAI's October 2026 collection.</div>
-            <div id="p-bib-turing" class="drawer-box bib-drawer"><button class="copy-bib-btn" onclick="copyBib('p-bib-turing', this)">Copy</button>@misc{chen2026turingagentagenticformal,
+            <div id="p-bib-turing" class="drawer-box bib-drawer"><button class="copy-bib-btn" type="button" onclick="copyBib('p-bib-turing', this)" data-lg="button" data-lg-tint="0.56" data-lg-pull="false"><span class="btn-label">Copy</span></button>@misc{chen2026turingagentagenticformal,
   title={Turing Agent: Agentic Formal Verification for Mathematical Research},
   author={Yang Chen and Qianyi Wang and Ronghui Yang and Zhanhao Li and Yu Cong and Chen Zhang and Hangfan Zhang and Shao Zhang and Shuai Li and Toru Takisaka and Chao Xu and Yi Zhou and Zhihao Tang and Xiao Wang and Bo Zhang and Shuyue Hu},
   year={2026},
@@ -91,13 +140,15 @@
         </li>
 
         <!-- 2. AgentPanel -->
-        <li class="pub-item" data-topic="multi-agent">
-          <div class="pub-thumb" onclick="openLightbox('images/papers/agentpanel.png', 'AgentPanel Platform')">
-            <img src="images/papers/agentpanel.png" alt="AgentPanel platform" />
+        <li class="pub-item glass-card reveal" data-topic="multi-agent">
+          <div class="pub-thumb-shell" onclick="openLightbox('images/papers/agentpanel.png', 'AgentPanel Platform')" title="Click to enlarge figure">
+            <div class="pub-thumb">
+              <img src="images/papers/agentpanel.png" alt="AgentPanel platform" />
+            </div>
           </div>
           <div class="pub-main">
             <div class="pub-meta-top">
-              <span class="venue-pill">DAI 2026</span>
+              <span class="venue-pill" data-lg="button" data-lg-material="tinted" data-lg-swell="false" data-lg-pull="false">DAI 2026</span>
               <span class="topic-chip">Multi-Agent Collaboration</span>
             </div>
             <h3 class="pub-title">
@@ -107,19 +158,16 @@
               Zhiyao Cui, <span class="me">Qianyi Wang</span>, Haoyang Yan, Yiqun Zhang, Siyue Ren, Hangfan Zhang, Zelin Tan, Hao Li, Chunjiang Mu, Dexian Cai, Shao Zhang, Chen Zhang, Meng Li, Jianan Chai, Yuting Fan, Zichao Ye, Xiaolei Yang, Xinyao Lu, Yuyang Yu, Wenjie Lou, Xiaosong Wang, Fenghua Ling, Shiyang Feng, Mao Su, Qiaosheng Zhang, Bo Zhang, Lei Bai, Yang Chen, Shuyue Hu
             </div>
             <div class="pub-venue-line">The 8th International Conference on Distributed Artificial Intelligence (DAI 2026 Industry Track)</div>
-            <div class="pub-highlight">
-              Decentralized multi-agent scientific forum outperforming centralized debate baselines and favored by 65% of researchers for exploration breadth.
-            </div>
             <div class="pub-actions">
-              <button class="action-pill" onclick="toggleDrawer('p-abs-ap', this)">Abs</button>
-              <button class="action-pill" onclick="toggleDrawer('p-bib-ap', this)">Bib</button>
-              <a class="action-pill" href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer">arXiv</a>
-              <a class="action-pill" href="https://www.alphaxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer">alphaXiv</a>
-              <a class="action-pill" href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer">Website</a>
-              <a class="action-pill" href="https://github.com/InternScience/AgentPanel" target="_blank" rel="noopener noreferrer">Code</a>
+              <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('p-abs-ap', this)" data-lg="button" data-lg-tint="0.52">Abs</button>
+              <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('p-bib-ap', this)" data-lg="button" data-lg-tint="0.52">Bib</button>
+              <a class="action-pill" href="https://arxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">arXiv</a>
+              <a class="action-pill" href="https://www.alphaxiv.org/abs/2608.03283" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">alphaXiv</a>
+              <a class="action-pill" href="https://agentpanel.discovery.intern-ai.org.cn/" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">Website</a>
+              <a class="action-pill" href="https://github.com/InternScience/AgentPanel" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">Code</a>
             </div>
             <div id="p-abs-ap" class="drawer-box">Identifying promising scientific ideas remains an important challenge in research practice. We present AgentPanel, a multi-agent forum for human–AI collaboration in scientific exploration. Heterogeneous agents asynchronously discuss scientific questions in a forum-style environment, while researchers can submit questions, browse and organize candidate ideas, engage agents in follow-up interactions, and optionally generate post-hoc summary reports. Offline experiments show that AgentPanel outperforms centralized multi-agent debate baselines, and in human evaluations 65% of participants favored AgentPanel for breadth of research directions and suitability for early-stage exploration.</div>
-            <div id="p-bib-ap" class="drawer-box bib-drawer"><button class="copy-bib-btn" onclick="copyBib('p-bib-ap', this)">Copy</button>@misc{cui2026agentpanelnewparadigmhumanai,
+            <div id="p-bib-ap" class="drawer-box bib-drawer"><button class="copy-bib-btn" type="button" onclick="copyBib('p-bib-ap', this)" data-lg="button" data-lg-tint="0.56" data-lg-pull="false"><span class="btn-label">Copy</span></button>@misc{cui2026agentpanelnewparadigmhumanai,
   title={AgentPanel: Toward a New Paradigm for Human--AI Collaboration in Exploring Scientific Questions},
   author={Zhiyao Cui and Qianyi Wang and Haoyang Yan and Yiqun Zhang and Siyue Ren and Hangfan Zhang and Zelin Tan and Hao Li and Chunjiang Mu and Dexian Cai and Shao Zhang and Chen Zhang and Meng Li and Jianan Chai and Yuting Fan and Zichao Ye and Xiaolei Yang and Xinyao Lu and Yuyang Yu and Wenjie Lou and Xiaosong Wang and Fenghua Ling and Shiyang Feng and Mao Su and Qiaosheng Zhang and Bo Zhang and Yang Chen and Lei Bai and Shuyue Hu},
   year={2026},
@@ -132,9 +180,11 @@
         </li>
 
         <!-- 3. Agents-A1 -->
-        <li class="pub-item" data-topic="post-training multi-agent">
-          <div class="pub-thumb" onclick="openLightbox('images/papers/agents-a1.png', 'Agents-A1 Benchmarks')">
-            <img src="images/papers/agents-a1.png" alt="Agents-A1 benchmark results" />
+        <li class="pub-item glass-card reveal" data-topic="post-training multi-agent">
+          <div class="pub-thumb-shell" onclick="openLightbox('images/papers/agents-a1.png', 'Agents-A1 Benchmarks')" title="Click to enlarge figure">
+            <div class="pub-thumb">
+              <img src="images/papers/agents-a1.png" alt="Agents-A1 benchmark results" />
+            </div>
           </div>
           <div class="pub-main">
             <div class="pub-meta-top">
@@ -148,19 +198,16 @@
               Lei Bai, Zongsheng Cao, Yang Chen, Zhiyao Cui, Shangheng Du, Yue Fan, Shiyang Feng, Zijie Guo, Haonan He, Liang He, Xiaohan He, Shuyue Hu, Yusong Hu, Songtao Huang, Yichen Jiang, Hao Li, Xin Li, Dahua Lin, Weihao Lin, Fenghua Ling, Dongrui Liu, Zhuo Liu, Runmin Ma, Chunjiang Mu, Haoyang Peng, Tianshuo Peng, Jinxin Shi, Luohe Shi, Boyuan Sun, Zelin Tan, Shengji Tang, <span class="me">Qianyi Wang</span>, Yiming Wu, Yi Xie, Xiangchao Yan, Jingqi Ye, Peng Ye, Fangchen Yu, Jiakang Yuan, Bihao Zhan, Bo Zhang, Chen Zhang, Shufei Zhang, Shuaiyu Zhang, Wenlong Zhang, Yiqun Zhang, Junpeng Zhao, Zhijie Zhong, Bowen Zhou, Yuhao Zhou
             </div>
             <div class="pub-venue-line">arXiv:2606.30616, June 2026</div>
-            <div class="pub-highlight">
-              Unifies six agentic domains into a 35B MoE model via 45K-token trajectories and multi-teacher domain-routed on-policy distillation, matching 1T-scale models on SEAL-0, IFBench, and FrontierScience-Olympiad.
-            </div>
             <div class="pub-actions">
-              <button class="action-pill" onclick="toggleDrawer('p-abs-a1', this)">Abs</button>
-              <button class="action-pill" onclick="toggleDrawer('p-bib-a1', this)">Bib</button>
-              <a class="action-pill" href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer">arXiv</a>
-              <a class="action-pill" href="https://www.alphaxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer">alphaXiv</a>
-              <a class="action-pill" href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer">Website</a>
-              <a class="action-pill" href="https://github.com/InternScience/Agents-A1" target="_blank" rel="noopener noreferrer">Code</a>
+              <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('p-abs-a1', this)" data-lg="button" data-lg-tint="0.52">Abs</button>
+              <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('p-bib-a1', this)" data-lg="button" data-lg-tint="0.52">Bib</button>
+              <a class="action-pill" href="https://arxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">arXiv</a>
+              <a class="action-pill" href="https://www.alphaxiv.org/abs/2606.30616" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">alphaXiv</a>
+              <a class="action-pill" href="https://internscience.github.io/Agents-A1/" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">Website</a>
+              <a class="action-pill" href="https://github.com/InternScience/Agents-A1" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">Code</a>
             </div>
             <div id="p-abs-a1" class="drawer-box">We introduce Agents-A1, a 35B Mixture-of-Experts Agentic Model that reaches trillion-parameter-level performance by scaling the agent horizon. We build a long-horizon knowledge-action infrastructure producing agentic trajectories with an average length of 45K tokens, and train Agents-A1 with full-domain SFT, domain-level teacher models, and multi-teacher domain-routed on-policy distillation with salient vocabulary alignment. Compared with 1T-parameter models such as Kimi-K2.6 and DeepSeek-V4-pro, Agents-A1 achieves leading results on SEAL-0 (56.4), IFBench (80.6), HiPhO (46.4), FrontierScience-Olympiad (79.0), and MolBench-Bind (56.8).</div>
-            <div id="p-bib-a1" class="drawer-box bib-drawer"><button class="copy-bib-btn" onclick="copyBib('p-bib-a1', this)">Copy</button>@misc{bai2026scalinghorizonparametersreaching,
+            <div id="p-bib-a1" class="drawer-box bib-drawer"><button class="copy-bib-btn" type="button" onclick="copyBib('p-bib-a1', this)" data-lg="button" data-lg-tint="0.56" data-lg-pull="false"><span class="btn-label">Copy</span></button>@misc{bai2026scalinghorizonparametersreaching,
   title={Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent},
   author={Lei Bai and Zongsheng Cao and Yang Chen and Zhiyao Cui and Shangheng Du and Yue Fan and Shiyang Feng and Zijie Guo and Haonan He and Liang He and Xiaohan He and Shuyue Hu and Yusong Hu and Songtao Huang and Yichen Jiang and Hao Li and Xin Li and Dahua Lin and Weihao Lin and Fenghua Ling and Dongrui Liu and Zhuo Liu and Runmin Ma and Chunjiang Mu and Haoyang Peng and Tianshuo Peng and Jinxin Shi and Luohe Shi and Boyuan Sun and Zelin Tan and Shengji Tang and Qianyi Wang and Yiming Wu and Yi Xie and Xiangchao Yan and Jingqi Ye and Peng Ye and Fangchen Yu and Jiakang Yuan and Bihao Zhan and Bo Zhang and Chen Zhang and Shufei Zhang and Shuaiyu Zhang and Wenlong Zhang and Yiqun Zhang and Junpeng Zhao and Zhijie Zhong and Bowen Zhou and Yuhao Zhou},
   year={2026},
@@ -186,10 +233,17 @@
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox-backdrop" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="" />
+  <div id="lightbox" class="lightbox-backdrop" data-glass-skip="" onclick="if(event.target===this)closeLightbox()">
+    <div class="lightbox-shell">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <span id="lightbox-caption-text"></span>
+        <button class="lightbox-close" type="button" onclick="closeLightbox()">ESC</button>
+      </div>
+    </div>
   </div>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/liquid-glass.js?v=13"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>
