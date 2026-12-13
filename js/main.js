@@ -61,7 +61,8 @@ function toggleDrawer(boxId, btnEl) {
   var el = document.getElementById(boxId);
   if (!el) return;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var opening = !el.classList.contains('open');
+  // A second tap while the drawer is closing should reopen it immediately.
+  var opening = btnEl ? btnEl.getAttribute('aria-expanded') !== 'true' : !el.classList.contains('open');
 
   if (el._drawerTimer) {
     clearTimeout(el._drawerTimer);
@@ -138,34 +139,56 @@ function toggleDrawer(boxId, btnEl) {
 function copyBib(boxId, btnEl) {
   var box = document.getElementById(boxId);
   if (!box) return;
-  var code = box.innerText.replace(/^Cop(y|ied!)\s*/i, '').trim();
-  var done = function () {
+  // The feedback label is animated and must never become part of a citation.
+  var code = Array.from(box.childNodes).filter(function (node) {
+    return node.nodeType === Node.TEXT_NODE;
+  }).map(function (node) { return node.textContent; }).join('').trim();
+
+  var label = btnEl.querySelector('.btn-label') || btnEl;
+  function feedback(text) {
     if (window.LiquidGlass && window.LiquidGlass.swapText) {
-      window.LiquidGlass.swapText(btnEl, 'Copied!');
-      window.LiquidGlass.pulseElement(btnEl);
-      setTimeout(function () {
-        window.LiquidGlass.swapText(btnEl, 'Copy');
-      }, 1600);
+      window.LiquidGlass.swapText(btnEl, text);
     } else {
-      btnEl.textContent = 'Copied!';
-      setTimeout(function () {
-        btnEl.textContent = 'Copy';
-      }, 1600);
+      label.textContent = text;
     }
-  };
+  }
+  function finish(ok) {
+    clearTimeout(btnEl._copyReset);
+    btnEl.setAttribute('aria-live', 'polite');
+    feedback(ok ? 'Copied!' : 'Retry');
+    if (ok && window.LiquidGlass) window.LiquidGlass.pulseElement(btnEl);
+    btnEl._copyReset = setTimeout(function () { feedback('Copy'); }, 1600);
+  }
+  function localCopy() {
+    var input = document.createElement('textarea');
+    input.value = code;
+    input.readOnly = true;
+    input.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+    document.body.appendChild(input);
+    input.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (err) {}
+    input.remove();
+    btnEl.focus({ preventScroll: true });
+    finish(copied);
+  }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).then(done);
+    navigator.clipboard.writeText(code).then(function () { finish(true); }, localCopy);
+  } else {
+    localCopy();
   }
 }
 
 /* Unified Publications Filter (GlassTabs Lens Topic + Optional Live Search + Staggered Blur-Spring) */
 var activePubTopic = 'all';
+var pubGlassTimer = 0;
 
 function applyPubFilters(animateCards) {
   var input = document.getElementById('pub-search-input');
   var q = input ? input.value.toLowerCase().trim() : '';
   var items = document.querySelectorAll('.pub-list .pub-item');
   var visibleCount = 0;
+  var entering = [];
 
   items.forEach(function (item) {
     var topics = (item.getAttribute('data-topic') || '').toLowerCase();
@@ -178,13 +201,17 @@ function applyPubFilters(animateCards) {
       if (animateCards) {
         item.classList.remove('pub-filter-in');
         item.style.setProperty('--filter-delay', (visibleCount * 55) + 'ms');
-        void item.offsetWidth;
-        item.classList.add('pub-filter-in');
+        entering.push(item);
       }
       visibleCount++;
     }
   });
 
+  // Batch the filter animation restart to avoid one forced layout per paper.
+  if (entering.length) {
+    void entering[0].offsetWidth;
+    entering.forEach(function (item) { item.classList.add('pub-filter-in'); });
+  }
   var emptyMsg = document.getElementById('pub-empty-msg');
   if (emptyMsg) {
     emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
@@ -193,7 +220,8 @@ function applyPubFilters(animateCards) {
   if (window.LiquidGlass) {
     var list = document.querySelector('.pub-list');
     if (list && window.LiquidGlass.refreshScope) {
-      window.setTimeout(function () {
+      clearTimeout(pubGlassTimer);
+      pubGlassTimer = window.setTimeout(function () {
         if (window.LiquidGlass && window.LiquidGlass.refreshScope) {
           window.LiquidGlass.refreshScope(list, false);
         }
@@ -208,13 +236,14 @@ function searchPubs() {
 
 function selectTopicTab(tabBtn, topic) {
   var group = tabBtn.closest('[data-lg="lens"]');
-  if (!group) return;
+  if (!group || topic === activePubTopic) return;
   activePubTopic = topic;
 
   var tabs = group.querySelectorAll('[role="radio"]');
   tabs.forEach(function (btn) {
     var selected = btn === tabBtn;
     btn.setAttribute('aria-checked', selected ? 'true' : 'false');
+    btn.tabIndex = selected ? 0 : -1;
     var hl = btn.querySelector('[data-glass-highlight]');
     if (selected && !hl) {
       var span = document.createElement('span');
@@ -238,6 +267,7 @@ function initTopNavLens() {
   var nav = document.getElementById('site-nav');
   if (!nav) return;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var navigationTimer;
   var links = nav.querySelectorAll('a[role="tab"]');
   links.forEach(function (link) {
     link.addEventListener('click', function (e) {
@@ -265,9 +295,10 @@ function initTopNavLens() {
       if (window.LiquidGlass && window.LiquidGlass.syncLens) {
         window.LiquidGlass.syncLens(nav, true);
       }
-      window.setTimeout(function () {
+      clearTimeout(navigationTimer);
+      navigationTimer = window.setTimeout(function () {
         window.location.href = href;
-      }, alreadyGlided ? 55 : 165);
+      }, alreadyGlided ? 40 : 100);
     });
   });
 }
@@ -420,6 +451,26 @@ window.addEventListener('DOMContentLoaded', function () {
   updateThemeIcon(false);
   initScrollReveal();
   initTopNavLens();
+  document.querySelectorAll('.glass-tabs').forEach(function (group) {
+    var radios = Array.from(group.querySelectorAll('[role="radio"]'));
+    radios.forEach(function (button) {
+      button.tabIndex = button.getAttribute('aria-checked') === 'true' ? 0 : -1;
+    });
+    group.addEventListener('keydown', function (event) {
+      var i = radios.indexOf(event.target);
+      if (i < 0) return;
+      switch (event.key) {
+        case 'ArrowRight': case 'ArrowDown': i = (i + 1) % radios.length; break;
+        case 'ArrowLeft': case 'ArrowUp': i = (i + radios.length - 1) % radios.length; break;
+        case 'Home': i = 0; break;
+        case 'End': i = radios.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      radios[i].focus({ preventScroll: true });
+      radios[i].click();
+    });
+  });
   initLiquidLightEffects();
 
   if (window.LiquidGlass && window.LiquidGlass.init) {
