@@ -153,7 +153,7 @@
             <div class="pillar-card glass-card">
               <div class="pillar-index">01 / FORMAL</div>
               <div class="pillar-title">AI4Math &amp; Verification</div>
-              <div class="pillar-desc">Agentic theorem &amp; proof formalization in Lean 4 for frontier mathematics and TCS.</div>
+              <div class="pillar-desc">Agentic proof discovery and Lean 4 formal verification for frontier mathematics and TCS.</div>
             </div>
             <div class="pillar-card glass-card">
               <div class="pillar-index">02 / COLLAB</div>
@@ -182,6 +182,10 @@
 
           <div class="news-card glass-card">
             <div class="news-list">
+              <div class="news-row">
+                <span class="news-date">2026.12</span>
+                <span class="news-text">Released v3 of <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer"><em>Sage-Turing Agent: Agentic Proof Discovery and Formal Verification for Mathematical Research</em></a>, integrating a natural-language Proof Agent with the Lean 4 Verification Agent.</span>
+              </div>
               <div class="news-row">
                 <span class="news-date">2026.11</span>
                 <span class="news-text">Released <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer"><em>Turing Agent: Agentic Formal Verification for Mathematical Research</em></a> and open-sourced the harness &amp; Lean 4 proofs on <a href="https://github.com/wangqy031216-cloud/turing-agent" target="_blank" rel="noopener noreferrer">GitHub</a>.</span>
@@ -230,36 +234,37 @@
           </div>
 
           <ol class="pub-list">
-            <!-- 1. Turing Agent -->
+            <!-- 1. Sage-Turing Agent -->
             <li class="pub-item glass-card" data-topic="ai4math multi-agent">
-              <div class="pub-thumb-shell" onclick="openLightbox('images/papers/turing-agent.png', 'Turing Agent Architecture')" title="Click to enlarge figure">
+              <div class="pub-thumb-shell" onclick="openLightbox('images/papers/turing-agent.png?v=3', 'Sage-Turing Agent Unified Architecture')" title="Click to enlarge figure">
                 <div class="pub-thumb">
-                  <img src="images/papers/turing-agent.png" alt="Turing Agent workflow" />
+                  <img src="images/papers/turing-agent.png?v=3" alt="Sage-Turing Agent unified architecture" />
                 </div>
               </div>
               <div class="pub-main">
                 <div class="pub-meta-top">
                   <span class="venue-pill is-preprint">Preprint</span>
-                  <span class="topic-chip">AI4Math · Formal Verification</span>
+                  <span class="topic-chip">AI4Math · Proof Discovery &amp; Formal Verification</span>
                 </div>
                 <h3 class="pub-title">
-                  <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">Turing Agent: Agentic Formal Verification for Mathematical Research</a>
+                  <a href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer">Sage-Turing Agent: Agentic Proof Discovery and Formal Verification for Mathematical Research</a>
                 </h3>
                 <div class="pub-authors">
-                  Yang Chen, <span class="me">Qianyi Wang</span>, Ronghui Yang, Zhanhao Li, Yu Cong, Chen Zhang, Hangfan Zhang, Shao Zhang, Shuai Li, Toru Takisaka, Chao Xu, Yi Zhou, Zhihao Tang, Xiao Wang, Bo Zhang, Shuyue Hu
+                  Yang Chen, <span class="me">Qianyi Wang</span>, Zhanhao Li, Ronghui Yang, Yu Cong, Chen Zhang, Hangfan Zhang, Shao Zhang, Shuai Li, Toru Takisaka, Chao Xu, Yi Zhou, Zhihao Tang, Xiao Wang, Bo Zhang, Shuyue Hu
                 </div>
-                <div class="pub-venue-line">arXiv:2611.21299, November 2026</div>
+                <div class="pub-venue-line">arXiv:2611.21299 (v3), December 2026</div>
                 <div class="pub-actions">
                   <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('abs-turing', this)" data-lg="button" data-lg-tint="0.52">Abs</button>
                   <button class="action-pill" type="button" aria-expanded="false" onclick="toggleDrawer('bib-turing', this)" data-lg="button" data-lg-tint="0.52">Bib</button>
                   <a class="action-pill" href="https://arxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">arXiv</a>
                   <a class="action-pill" href="https://www.alphaxiv.org/abs/2611.21299" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">alphaXiv</a>
+                  <a class="action-pill" href="https://wangqy031216-cloud.github.io/turing-agent/" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">Website</a>
                   <a class="action-pill" href="https://github.com/wangqy031216-cloud/turing-agent" target="_blank" rel="noopener noreferrer" data-lg="button" data-lg-tint="0.52">Code</a>
                 </div>
-                <div id="abs-turing" class="drawer-box">Large language models (LLMs) are rapidly advancing mathematical discovery, moving beyond benchmark-level problem solving to tackle frontier research problems. We introduce Turing Agent, an agent harness designed to orchestrate end-to-end formal verification of research-level mathematics. Its two-scale architecture integrates theorem formalization and proof formalization agents, empowered by structured proof decomposition, parallel verification, accumulated proof experience, and selective semantic review. Against direct generation and general-purpose coding harnesses, Turing Agent achieves 57–62% faithful formalization success on Formal TCS Bench and 83% overall pass@1 on a TCS-focused subset of RLMEval, and completes the formal verification of three previously unresolved TCS tasks from OpenAI's October 2026 collection.</div>
-                <div id="bib-turing" class="drawer-box bib-drawer"><button class="copy-bib-btn" type="button" onclick="copyBib('bib-turing', this)" data-lg="button" data-lg-tint="0.56" data-lg-pull="false"><span class="btn-label">Copy</span></button>@misc{chen2026turingagentagenticformal,
-  title={Turing Agent: Agentic Formal Verification for Mathematical Research},
-  author={Yang Chen and Qianyi Wang and Ronghui Yang and Zhanhao Li and Yu Cong and Chen Zhang and Hangfan Zhang and Shao Zhang and Shuai Li and Toru Takisaka and Chao Xu and Yi Zhou and Zhihao Tang and Xiao Wang and Bo Zhang and Shuyue Hu},
+                <div id="abs-turing" class="drawer-box">As large language models (LLMs) move beyond competition problems into frontier research, mathematics is entering an era of proof abundance, raising a central challenge: how can AI systems both discover rigorous proofs and certify them with machine-checkable guarantees? We introduce Sage-Turing Agent, a unified harness integrating a Proof Agent—which discovers natural-language proofs via structured exploration, recursive decomposition, and independent review—with a Verification Agent that turns informal statements and arguments into faithful, complete Lean proofs. Both components combine dynamic proof dependency graphs, parallel reasoning, and accumulated proof experience for long-horizon reasoning. In collaboration with theoretical computer science (TCS) researchers, we focus largely on TCS, a demanding domain with intricate quantification, complex dependencies, and strict semantic requirements. Across GLM-5.3 and DeepSeek-V4-Pro, Sage-Turing Agent outperforms all evaluated baselines, achieving 91.11% pass@1 on the qualifying-exam subset of AdvancedMathBench with both models, up to 84.45/100 on Proof Elicitation (T2NP) and 61.54% faithful theorem formalization success on Formal TCS Bench, and up to 96.14% overall pass@1 on TCS subsets of RLMEval. More strikingly, powered by DeepSeek models, it completes previously unresolved Lean verifications from OpenAI's AI-generated research manuscripts, including cases requiring over one hundred formally verified auxiliary claims. Moreover, active exploration enables it to establish strictly sharper bounds or bypass redundant assumptions during informal proving, while uncovering simpler alternative proofs, exposing unnecessary dependencies in original proofs, and generating reusable mathematical knowledge as a byproduct of formal verification.</div>
+                <div id="bib-turing" class="drawer-box bib-drawer"><button class="copy-bib-btn" type="button" onclick="copyBib('bib-turing', this)" data-lg="button" data-lg-tint="0.56" data-lg-pull="false"><span class="btn-label">Copy</span></button>@misc{chen2026sageturingagentagenticproof,
+  title={Sage-Turing Agent: Agentic Proof Discovery and Formal Verification for Mathematical Research},
+  author={Yang Chen and Qianyi Wang and Zhanhao Li and Ronghui Yang and Yu Cong and Chen Zhang and Hangfan Zhang and Shao Zhang and Shuai Li and Toru Takisaka and Chao Xu and Yi Zhou and Zhihao Tang and Xiao Wang and Bo Zhang and Shuyue Hu},
   year={2026},
   eprint={2611.21299},
   archivePrefix={arXiv},
